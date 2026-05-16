@@ -1,31 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo App</title>
 
-    
-    <link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Projects Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div id="loader">
-      
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+  <h1>🚀 Mini Projects Dashboard</h1>
+
+  <div class="cards">
+
+    <div class="card" onclick="showScreen('todo-screen')">
+      <div class="icon">📝</div>
+      <h3>To-Do List</h3>
     </div>
 
-    <div class="container">
-
-        <h1>Todo List</h1>
-
-        <input type="text" id="searchInput" placeholder="Search task...">
-
-        <ul id="taskList"></ul>
-
+    <div class="card" onclick="showScreen('palette-screen')">
+      <div class="icon">🎨</div>
+      <h3>Color Palette</h3>
     </div>
 
-   
-    <script src="script.js"></script>
+    <div class="card" onclick="showScreen('modal-screen')">
+      <div class="icon">🪟</div>
+      <h3>Modal Popup</h3>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TO DO -->
+<div class="screen" id="todo-screen">
+
+  <button class="back-btn" onclick="goBack()">
+    ← Back
+  </button>
+
+  <h2>📝 To-Do List</h2>
+
+  <div class="todo-input-row">
+
+    <input
+      type="text"
+      id="todo-input"
+      placeholder="Add a new task..."
+      onkeydown="if(event.key==='Enter') addTodo()"
+    >
+
+    <button class="btn-primary" onclick="addTodo()">
+      Add
+    </button>
+
+  </div>
+
+  <ul id="todo-list"></ul>
+
+</div>
+
+<!-- COLOR PALETTE -->
+<div class="screen" id="palette-screen">
+
+  <button class="back-btn" onclick="goBack()">
+    ← Back
+  </button>
+
+  <h2>🎨 Color Palette Generator</h2>
+
+  <button class="btn-secondary" onclick="generatePalette()">
+    🔀 Generate Colors
+  </button>
+
+  <div id="palette-grid"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="screen" id="modal-screen">
+
+  <button class="back-btn" onclick="goBack()">
+    ← Back
+  </button>
+
+  <h2>🪟 Modal Popup</h2>
+
+  <div class="preview-area">
+
+    <p>Click the button to open the modal</p>
+
+    <button class="btn-green" onclick="openModal()">
+      Open Modal
+    </button>
+
+  </div>
+
+</div>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal-overlay">
+
+  <div class="modal-box">
+
+    <button class="modal-close" onclick="closeModal()">
+      ×
+    </button>
+
+    <div class="modal-icon">✅</div>
+
+    <h3>Success!</h3>
+
+    <p>The modal opened successfully.</p>
+
+    <button class="btn-green" onclick="closeModal()">
+      Close
+    </button>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="copied-toast" id="toast">
+  Copied Successfully
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
